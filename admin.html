@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Campus Social Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Admin Panel</div>
+        <ul class="nav-menu">
+            <li><a href="admin.html" class="active">Dashboard</a></li>
+            <li><a href="feed.html">Student View</a></li>
+        </ul>
+        <div class="user-menu">
+            <span>Admin</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="admin-dashboard">
+            <h1>Administration Dashboard</h1>
+            <p class="admin-subtitle">Manage users, groups, polls, and study materials</p>
+            
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <p id="totalUsers">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Groups</h3>
+                    <p id="pendingGroups">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Polls</h3>
+                    <p id="activePolls">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Study Materials</h3>
+                    <p id="totalMaterials">0</p>
+                </div>
+            </div>
+            
+            <div class="admin-grid">
+                <div class="admin-card" onclick="showSection('users')">
+                    <div class="admin-card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>User Management</h3>
+                    <p>Approve/Reject users and manage accounts</p>
+                </div>
+                
+                <div class="admin-card" onclick="showSection('groups')">
+                    <div class="admin-card-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Group Management</h3>
+                    <p>Create and manage discussion groups</p>
+                </div>
+                
+                <div class="admin-card" onclick="showSection('polls')">
+                    <div class="admin-card-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Poll Management</h3>
+                    <p>Create and monitor polls</p>
+                </div>
+                
+                <div class="admin-card" onclick="showSection('materials')">
+                    <div class="admin-card-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Study Materials</h3>
+                    <p>Upload and manage study resources</p>
+                </div>
+                
+                <div class="admin-card" onclick="showSection('tests')">
+                    <div class="admin-card-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3>Test Management</h3>
+                    <p>Create tests and view submissions</p>
+                </div>
+            </div>
+
+            <div class="manual-controls" style="margin: 2rem 0; padding: 1.5rem; background: #f8fafc; border-radius: 10px;">
+                <h3><i class="fas fa-tools"></i> Quick Manual Controls</h3>
+                <p style="color: #6b7280; margin-bottom: 1rem;">Use these if the modals don't work:</p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn-primary" onclick="createPollManually()">
+                        <i class="fas fa-plus"></i> Quick Create Poll
+                    </button>
+                    <button class="btn-primary" onclick="uploadMaterialManually()">
+                        <i class="fas fa-upload"></i> Quick Add Material
+                    </button>
+                    <button class="btn-secondary" onclick="testDatabaseConnection()">
+                        <i class="fas fa-database"></i> Test Connection
+                    </button>
+                </div>
+            </div>
+
+            <div id="adminSections" class="admin-sections">
+                <!-- Admin sections will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

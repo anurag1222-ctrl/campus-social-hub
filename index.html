@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maharaja College - Campus Social Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-container">
+            <div class="logo-section">
+                <div class="college-logo">
+                    <div class="logo-icon">🎓</div>
+                </div>
+                <h1>Maharaja College</h1>
+                <h2>Campus Social Hub</h2>
+                <p>BCA Student Platform</p>
+                <div class="feature-highlights">
+                    <div class="feature-item">
+                        <i class="fas fa-comments"></i>
+                        <span>Global Discussions</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Study Materials</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                        <span>Study Groups</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="login-form">
+                <div class="form-header">
+                    <h3>Welcome Back!</h3>
+                    <p>Sign in to your account</p>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="fas fa-user"></i>
+                            Username
+                        </label>
+                        <input type="text" id="username" name="username" required placeholder="Enter your username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <input type="password" id="password" name="password" required placeholder="Enter your password">
+                    </div>
+                    
+                    <button type="submit" class="btn-primary btn-login">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In
+                    </button>
+                </form>
+                
+                <div class="login-footer">
+                    <div class="footer-links">
+                        <p>
+                            <a href="contact-admin.html">
+                                <i class="fas fa-user-plus"></i>
+                                Create Account
+                            </a>
+                        </p>
+                        <p>
+                            <a href="contact-admin.html">
+                                <i class="fas fa-key"></i>
+                                Forgot Password?
+                            </a>
+                        </p>
+                    </div>
+                    
+                    <div class="demo-credentials">
+                        <h4>Demo Access:</h4>
+                        <div class="credential-item">
+                            <strong>Student:</strong> teststudent / password123
+                        </div>
+                        <div class="credential-item">
+                            <strong>Admin:</strong> admin / admin123
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Test Fill -->
+    <div class="quick-fill">
+        <button onclick="fillDemo('student')" class="btn-demo student">
+            <i class="fas fa-user-graduate"></i>
+            Student Demo
+        </button>
+        <button onclick="fillDemo('admin')" class="btn-demo admin">
+            <i class="fas fa-user-shield"></i>
+            Admin Demo
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <script>
+        function fillDemo(type) {
+            if (type === 'student') {
+                document.getElementById('username').value = 'teststudent';
+                document.getElementById('password').value = 'password123';
+            } else {
+                document.getElementById('username').value = 'admin';
+                document.getElementById('password').value = 'admin123';
+            }
+            
+            // Show confirmation
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Filled!';
+            btn.style.background = '#10b981';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = '';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

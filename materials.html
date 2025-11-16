@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Materials - Campus Social Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Campus Social Hub</div>
+        <ul class="nav-menu">
+            <li><a href="feed.html">Feed</a></li>
+            <li><a href="global-chat.html">Discussion</a></li>
+            <li><a href="groups.html">Groups</a></li>
+            <li><a href="polls.html">Polls</a></li>
+            <li><a href="materials.html">Materials</a></li>
+            <li><a href="tests.html">Tests</a></li>
+        </ul>
+        <div class="user-menu">
+            <a href="profile.html" class="profile-link">Profile</a>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Study Materials</h1>
+            <p>Access PDFs, notes, and question banks</p>
+        </div>
+
+        <div class="materials-container">
+            <div class="materials-grid" id="materialsGrid">
+                <!-- Materials will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Admin Only: Upload Materials -->
+        <div class="admin-only" style="margin-top: 2rem;">
+            <button class="btn-primary" onclick="showUploadModal()">Upload Materials</button>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload Study Material</h3>
+                <span class="close" onclick="closeUploadModal()">&times;</span>
+            </div>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="materialTitle">Title</label>
+                    <input type="text" id="materialTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="materialSubject">Subject</label>
+                    <select id="materialSubject" required>
+                        <option value="dbms">DBMS</option>
+                        <option value="os">Operating Systems</option>
+                        <option value="cpp">C++ Programming</option>
+                        <option value="python">Python</option>
+                        <option value="java">Java</option>
+                        <option value="web">Web Development</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="materialFile">File (PDF, Images)</label>
+                    <input type="file" id="materialFile" accept=".pdf,.jpg,.jpeg,.png" required>
+                </div>
+                <button type="submit" class="btn-primary">Upload</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/materials.js"></script>
+</body>
+</html>

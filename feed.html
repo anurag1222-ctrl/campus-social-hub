@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <div class="header-brand">
+                <div class="brand-logo">🎓</div>
+                <h1>Campus Hub</h1>
+            </div>
+            <div class="header-actions">
+                <a href="profile.html" class="profile-btn">
+                    <i class="fas fa-user"></i>
+                </a>
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <h2 id="welcomeMessage">Good Morning</h2>
+                <p>Ready to learn and collaborate?</p>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <div class="action-grid">
+                <div class="action-card primary" onclick="location.href='global-chat.html'">
+                    <div class="action-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Global Chat</h3>
+                    <p>Talk with everyone</p>
+                </div>
+
+                <div class="action-card" onclick="location.href='materials.html'">
+                    <div class="action-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Materials</h3>
+                    <p>Study resources</p>
+                </div>
+
+                <div class="action-card" onclick="location.href='polls.html'">
+                    <div class="action-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Polls</h3>
+                    <p>Vote & discuss</p>
+                </div>
+
+                <div class="action-card" onclick="location.href='tests.html'">
+                    <div class="action-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3>Tests</h3>
+                    <p>Practice exams</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="recent-section">
+            <div class="section-header">
+                <h3>Recent Activity</h3>
+                <button class="refresh-btn" onclick="loadRecentActivity()">
+                    <i class="fas fa-refresh"></i>
+                </button>
+            </div>
+            <div class="activity-list" id="activityList">
+                <div class="activity-item loading">
+                    <div class="activity-loader"></div>
+                    <span>Loading activity...</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="feed.html" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="global-chat.html" class="nav-item">
+            <i class="fas fa-comment"></i>
+            <span>Chat</span>
+        </a>
+        <a href="materials.html" class="nav-item">
+            <i class="fas fa-folder"></i>
+            <span>Materials</span>
+        </a>
+        <a href="polls.html" class="nav-item">
+            <i class="fas fa-poll"></i>
+            <span>Polls</span>
+        </a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/common.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateWelcomeMessage();
+            loadRecentActivity();
+        });
+
+        function updateWelcomeMessage() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                const name = currentUser.name || currentUser.username;
+                const hour = new Date().getHours();
+                
+                let greeting = 'Good ';
+                if (hour < 12) greeting += 'Morning';
+                else if (hour < 17) greeting += 'Afternoon';
+                else greeting += 'Evening';
+                
+                document.getElementById('welcomeMessage').textContent = `${greeting}, ${name.split(' ')[0]}!`;
+            }
+        }
+
+        async function loadRecentActivity() {
+            try {
+                const activityList = document.getElementById('activityList');
+                
+                // Get recent polls
+                const { data: polls, error: pollsError } = await supabase
+                    .from('polls')
+                    .select('*')
+                    .order('created_at', { ascending: false })
+                    .limit(3);
+                
+                // Get recent materials
+                const { data: materials, error: materialsError } = await supabase
+                    .from('materials')
+                    .select('*')
+                    .order('uploaded_at', { ascending: false })
+                    .limit(3);
+                
+                let activities = [];
+                
+                if (!pollsError && polls) {
+                    activities = activities.concat(polls.map(poll => ({
+                        type: 'poll',
+                        title: poll.question,
+                        time: poll.created_at,
+                        icon: 'fas fa-chart-pie',
+                        color: '#8b5cf6',
+                        link: 'polls.html'
+                    })));
+                }
+                
+                if (!materialsError && materials) {
+                    activities = activities.concat(materials.map(material => ({
+                        type: 'material',
+                        title: material.title,
+                        time: material.uploaded_at,
+                        icon: 'fas fa-book',
+                        color: '#10b981',
+                        link: 'materials.html'
+                    })));
+                }
+                
+                // Sort by time and take latest 5
+                activities.sort((a, b) => new Date(b.time) - new Date(a.time));
+                activities = activities.slice(0, 5);
+                
+                if (activities.length === 0) {
+                    activityList.innerHTML = `
+                        <div class="activity-item empty">
+                            <i class="fas fa-inbox"></i>
+                            <span>No recent activity</span>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                activityList.innerHTML = activities.map(activity => `
+                    <div class="activity-item" onclick="location.href='${activity.link}'">
+                        <div class="activity-icon" style="color: ${activity.color}">
+                            <i class="${activity.icon}"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">${activity.title}</div>
+                            <div class="activity-time">${formatTime(activity.time)}</div>
+                        </div>
+                        <i class="fas fa-chevron-right activity-arrow"></i>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                console.error('Error loading activity:', error);
+                document.getElementById('activityList').innerHTML = `
+                    <div class="activity-item error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Failed to load activity</span>
+                    </div>
+                `;
+            }
+        }
+
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diff = now - date;
+            
+            if (diff < 60000) return 'Just now';
+            if (diff < 3600000) return Math.floor(diff / 60000) + 'm ago';
+            if (diff < 86400000) return Math.floor(diff / 3600000) + 'h ago';
+            return date.toLocaleDateString();
+        }
+    </script>
+</body>
+</html>

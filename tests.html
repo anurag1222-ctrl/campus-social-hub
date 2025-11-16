@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tests - Campus Social Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Campus Social Hub</div>
+        <ul class="nav-menu">
+            <li><a href="feed.html">Feed</a></li>
+            <li><a href="groups.html">Groups</a></li>
+            <li><a href="polls.html">Polls</a></li>
+            <li><a href="materials.html">Study Materials</a></li>
+            <li><a href="tests.html" class="active">Tests</a></li>
+        </ul>
+        <div class="user-menu">
+            <a href="profile.html" class="profile-link">Profile</a>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Tests & Quizzes</h1>
+            <p>Take MCQ tests and track your progress</p>
+        </div>
+
+        <div class="tests-container">
+            <div class="tests-grid" id="testsGrid">
+                <!-- Tests will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Admin Only: Create Test -->
+        <div class="admin-only" style="margin-top: 2rem;">
+            <button class="btn-primary" onclick="showCreateTestModal()">Create New Test</button>
+        </div>
+    </div>
+
+    <!-- Create Test Modal -->
+    <div id="createTestModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Test</h3>
+                <span class="close" onclick="closeCreateTestModal()">&times;</span>
+            </div>
+            <form id="createTestForm">
+                <div class="form-group">
+                    <label for="testTitle">Test Title</label>
+                    <input type="text" id="testTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="testSubject">Subject</label>
+                    <select id="testSubject" required>
+                        <option value="dbms">DBMS</option>
+                        <option value="os">Operating Systems</option>
+                        <option value="cpp">C++ Programming</option>
+                        <option value="python">Python</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="testDuration">Duration (minutes)</label>
+                    <input type="number" id="testDuration" min="5" max="180" value="30" required>
+                </div>
+                <div id="questionsContainer">
+                    <!-- Questions will be added here -->
+                </div>
+                <button type="button" class="btn-secondary" onclick="addQuestion()">Add Question</button>
+                <button type="submit" class="btn-primary">Create Test</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/test.js"></script>
+</body>
+</html>

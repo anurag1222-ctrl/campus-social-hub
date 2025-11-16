@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Campus Social Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Campus Social Hub</div>
+        <ul class="nav-menu">
+            <li><a href="feed.html">Feed</a></li>
+            <li><a href="groups.html">Groups</a></li>
+            <li><a href="global-chat.html">Discussion</a></li>
+            <li><a href="polls.html">Polls</a></li>
+            <li><a href="materials.html">Study Materials</a></li>
+            <li><a href="tests.html">Tests</a></li>
+        </ul>
+        <div class="user-menu">
+            <a href="profile.html" class="profile-link active">Profile</a>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="profile-container">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <div class="avatar-placeholder" id="avatarPlaceholder">👤</div>
+                    <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+                    <button class="btn-secondary" onclick="document.getElementById('avatarUpload').click()">Change Photo</button>
+                </div>
+                <div class="profile-info">
+                    <h1 id="profileName">Loading...</h1>
+                    <p id="profileUsername">@username</p>
+                    <p id="profileSemester">Semester: </p>
+                </div>
+            </div>
+
+            <div class="profile-form">
+                <h3>Edit Profile</h3>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bio">Bio</label>
+                        <textarea id="bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="semester">Semester</label>
+                        <select id="semester" required>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Update Profile</button>
+                </form>
+            </div>
+
+            <div class="profile-stats">
+                <h3>Your Activity</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Groups Joined</h4>
+                        <p id="groupsCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Polls Voted</h4>
+                        <p id="pollsCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Tests Taken</h4>
+                        <p id="testsCount">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

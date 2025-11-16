@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Chat - Campus Social Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Campus Social Hub</div>
+        <ul class="nav-menu">
+            <li><a href="feed.html">Feed</a></li>
+            <li><a href="groups.html">Groups</a></li>
+            <li><a href="polls.html">Polls</a></li>
+            <li><a href="materials.html">Study Materials</a></li>
+            <ul class="nav-menu">
+                <li><a href="feed.html">Feed</a></li>
+                <li><a href="global-chat.html">Discussion</a></li>
+                <li><a href="groups.html">Groups</a></li>
+                <li><a href="polls.html">Polls</a></li>
+                <li><a href="materials.html">Materials</a></li>
+                <li><a href="tests.html">Tests</a></li>
+            </ul>
+        </ul>
+        <div class="user-menu">
+            <a href="profile.html" class="profile-link">Profile</a>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2 id="groupName">Group Chat</h2>
+                <div class="chat-actions">
+                    <button class="btn-secondary" onclick="goBack()">Back to Groups</button>
+                </div>
+            </div>
+            
+            <div class="messages-container" id="messagesContainer">
+                <!-- Messages will be loaded here -->
+            </div>
+            
+            <div class="message-input">
+                <input type="text" id="messageInput" placeholder="Type your message..." maxlength="500">
+                <button onclick="sendMessage()" class="btn-primary">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/groups.js"></script>
+</body>
+</html>
