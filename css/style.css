@@ -2264,4 +2264,144 @@ body {
     .message-content {
         padding: 0.5rem 0.75rem;
     }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===========================
+   GLOBAL RESPONSIVE FIXES
+=========================== */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Make images responsive */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Reduce padding/margins on small screens */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial;
+}
+
+/* Hide demo buttons */
+.demo-admin-btn,
+.demo-student-btn {
+    display: none !important;
+}
+
+
+/* ===========================
+   NAVBAR STYLES (TOP NAV)
+=========================== */
+
+nav {
+    width: 100%;
+    background: #1e1e1e;
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+nav .logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* Hide hamburger by default */
+.hamburger {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* ===========================
+    MOBILE NAVBREAKPOINT
+=========================== */
+
+@media (max-width: 820px) {
+    
+    /* Show hamburger on small screens */
+    .hamburger {
+        display: block;
+    }
+
+    /* Hide desktop menu by default */
+    nav ul {
+        display: none;
+        flex-direction: column;
+        background: #1e1e1e;
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px 0;
+        border-top: 1px solid #444;
+    }
+
+    /* When active (JS adds "active" class) */
+    nav ul.active {
+        display: flex;
+    }
+
+    nav ul li {
+        text-align: center;
+        padding: 10px 0;
+    }
+
+    nav ul li a {
+        font-size: 18px;
+    }
+
+    /* Content spacing */
+    section, .container {
+        padding: 15px;
+    }
+
+    /* Cards responsive */
+    .card {
+        width: 100% !important;
+        margin: 10px 0 !important;
+    }
+
+    /* Grids responsive */
+    .grid, .features, .students, .posts {
+        display: block !important;
+    }
 }
